@@ -56,6 +56,26 @@ Publish configuration and assets
 
 The service provider is loaded automatically using [package discovery](https://laravel.com/docs/5.7/packages#package-discovery).
 
+### Upgrading
+
+The compiled assets of the user interface change between releases. After
+updating the package, publish them again:
+
+`php artisan vendor:publish --provider="JoeDixon\Translation\TranslationServiceProvider" --tag=assets --force`
+
+If you have published the views of the package to
+`resources/views/vendor/translation`, compare them with the views of the
+package after updating. Two things are important:
+
+- The user interface runs on Vue 3. Vue compiles the HTML rendered by Blade as
+a template, so every element that outputs text has to carry the `v-pre`
+attribute (see the views of the package for examples). Without it, a
+translation containing `{{ ... }}` is evaluated as JavaScript in the browser of
+the person visiting the user interface.
+- The stylesheet only contains the Tailwind CSS classes that are used by the
+views of the package. Other utility classes used in customised views need
+to be provided by your own stylesheet.
+
 ## Usage
 
 ### Configuration
@@ -159,6 +179,18 @@ First, click on the language you wish to edit. On the subsequent page, find the
 translation you want to edit and click on the pencil icon or on the text and
 make your edits. As soon as you remove focus from the input, your translation
 will be saved, indicated by the green check icon.
+
+### Building the assets
+The compiled assets in `public/assets` are committed to the repository. They
+are built with [Vite](https://vite.dev), [Vue 3](https://vuejs.org) and
+[Tailwind CSS 4](https://tailwindcss.com) (requires Node.js 20.19 or higher).
+After changing anything in `resources/assets` or the CSS classes used in
+`resources/views`, rebuild and commit them:
+
+```
+npm install
+npm run production
+```
 
 ### Artisan Commands
 The package ships with a series of Artisan commands which assist with

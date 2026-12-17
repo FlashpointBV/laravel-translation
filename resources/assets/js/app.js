@@ -5,7 +5,10 @@
  * building robust, powerful web applications using Vue and Laravel.
  */
 
-// require('./bootstrap');
+import axios from 'axios';
+import { createApp } from 'vue';
+import TranslationInput from './components/TranslationInput.vue';
+import '../css/main.css';
 
 /**
  * We'll load the axios HTTP library which allows us to easily issue requests
@@ -13,7 +16,7 @@
  * CSRF token as a header based on the value of the "XSRF" token cookie.
  */
 
-window.axios = require('axios');
+window.axios = axios;
 
 window.axios.defaults.headers.common['X-Requested-With'] = 'XMLHttpRequest';
 
@@ -31,19 +34,13 @@ if (token) {
     console.error('CSRF token not found: https://laravel.com/docs/csrf#csrf-x-csrf-token');
 }
 
-window.Vue = require('vue');
-
 /**
  * Next, we will create a fresh Vue application instance and attach it to
  * the page. Then, you may begin adding components to this application
  * or customize the JavaScript scaffolding to fit your unique needs.
  */
 
-Vue.component('translation-input', require('./components/TranslationInput.vue').default);
-
-const app = new Vue({
-    el: '#app',
-
+const app = createApp({
     data: function () {
         return {
             showAdvancedOptions: false,
@@ -61,3 +58,7 @@ const app = new Vue({
         }
     }
 });
+
+app.component('translation-input', TranslationInput);
+
+app.mount('#app');

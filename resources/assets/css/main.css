@@ -1,65 +1,149 @@
 /**
- * This injects Tailwind's base styles, which is a combination of
- * Normalize.css and some additional base styles.
- *
- * You can see the styles here:
- * https://github.com/tailwindcss/tailwindcss/blob/master/css/preflight.css
- *
- * If using `postcss-import`, use this import instead:
- *
- * @import "tailwindcss/preflight";
+ * The base styles the UI was designed with (the Tailwind CSS 0.6 preflight).
  */
-
-@tailwind preflight;
-/**
- * This injects any component classes registered by plugins.
- *
- * If using `postcss-import`, use this import instead:
- *
- * @import "tailwindcss/components";
- */
-
-@tailwind components;
-/**
- * Here you would add any of your custom component classes; stuff that you'd
- * want loaded *before* the utilities so that the utilities could still
- * override them.
- *
- * Example:
- *
- * .btn { ... }
- * .form-input { ... }
- *
- * Or if using a preprocessor or `postcss-import`:
- *
- * @import "components/buttons";
- * @import "components/forms";
- */
+@import "./preflight.css";
 
 /**
- * This injects all of Tailwind's utility classes, generated based on your
- * config file.
- *
- * If using `postcss-import`, use this import instead:
- *
- * @import "tailwindcss/utilities";
+ * Tailwind's utilities. They are deliberately not placed in a cascade layer,
+ * so the custom rules below keep interacting with them by specificity and
+ * source order, exactly like before.
  */
+@import "tailwindcss/utilities.css" source(none);
 
-@tailwind utilities;
+@source "../../views";
+@source "../js";
+
 /**
- * Here you would add any custom utilities you need that don't come out of the
- * box with Tailwind.
- *
- * Example :
- *
- * .bg-pattern-graph-paper { ... }
- * .skew-45 { ... }
- *
- * Or if using a preprocessor or `postcss-import`:
- *
- * @import "utilities/background-patterns";
- * @import "utilities/skew-transforms";
+ * The design tokens. Tailwind's default theme is not loaded: these are the
+ * values of the Tailwind CSS 0.6 config this UI was designed with.
  */
+@theme {
+    --spacing: 0.25rem;
+
+    --breakpoint-sm: 576px;
+    --breakpoint-md: 768px;
+    --breakpoint-lg: 992px;
+    --breakpoint-xl: 1200px;
+
+    --color-black: #22292f;
+    --color-white: #ffffff;
+    --color-black: #22292f;
+    --color-grey-darkest: #3d4852;
+    --color-grey-darker: #606f7b;
+    --color-grey-dark: #8795a1;
+    --color-grey: #b8c2cc;
+    --color-grey-light: #dae1e7;
+    --color-grey-lighter: #f1f5f8;
+    --color-grey-lightest: #f8fafc;
+    --color-white: #ffffff;
+    --color-red-darkest: #3b0d0c;
+    --color-red-darker: #621b18;
+    --color-red-dark: #cc1f1a;
+    --color-red: #e3342f;
+    --color-red-light: #ef5753;
+    --color-red-lighter: #f9acaa;
+    --color-red-lightest: #fcebea;
+    --color-orange-darkest: #462a16;
+    --color-orange-darker: #613b1f;
+    --color-orange-dark: #de751f;
+    --color-orange: #f6993f;
+    --color-orange-light: #faad63;
+    --color-orange-lighter: #fcd9b6;
+    --color-orange-lightest: #fff5eb;
+    --color-yellow-darkest: #453411;
+    --color-yellow-darker: #684f1d;
+    --color-yellow-dark: #f2d024;
+    --color-yellow: #ffed4a;
+    --color-yellow-light: #fff382;
+    --color-yellow-lighter: #fff9c2;
+    --color-yellow-lightest: #fcfbeb;
+    --color-green-darkest: #0f2f21;
+    --color-green-darker: #1a4731;
+    --color-green-dark: #1f9d55;
+    --color-green: #38c172;
+    --color-green-light: #51d88a;
+    --color-green-lighter: #a2f5bf;
+    --color-green-lightest: #e3fcec;
+    --color-teal-darkest: #0d3331;
+    --color-teal-darker: #20504f;
+    --color-teal-dark: #38a89d;
+    --color-teal: #4dc0b5;
+    --color-teal-light: #64d5ca;
+    --color-teal-lighter: #a0f0ed;
+    --color-teal-lightest: #e8fffe;
+    --color-blue-darkest: #12283a;
+    --color-blue-darker: #1c3d5a;
+    --color-blue-dark: #125b93;
+    --color-blue: #2891c4;
+    --color-blue-light: #6cb2eb;
+    --color-blue-lighter: #bcdefa;
+    --color-blue-lightest: #eff8ff;
+    --color-indigo-darkest: #191e38;
+    --color-indigo-darker: #2f365f;
+    --color-indigo-dark: #5661b3;
+    --color-indigo: #6574cd;
+    --color-indigo-light: #7886d7;
+    --color-indigo-lighter: #b2b7ff;
+    --color-indigo-lightest: #e6e8ff;
+    --color-purple-darkest: #21183c;
+    --color-purple-darker: #382b5f;
+    --color-purple-dark: #794acf;
+    --color-purple: #9561e2;
+    --color-purple-light: #a779e9;
+    --color-purple-lighter: #d6bbfc;
+    --color-purple-lightest: #f3ebff;
+    --color-pink-darkest: #451225;
+    --color-pink-darker: #6f213f;
+    --color-pink-dark: #eb5286;
+    --color-pink: #f66d9b;
+    --color-pink-light: #fa7ea8;
+    --color-pink-lighter: #ffbbca;
+    --color-pink-lightest: #ffebef;
+
+    --text-xs: 0.75rem;
+    --text-sm: 0.875rem;
+    --text-base: 1rem;
+    --text-lg: 1.125rem;
+    --text-xl: 1.25rem;
+
+    --font-weight-hairline: 100;
+    --font-weight-thin: 200;
+    --font-weight-light: 300;
+    --font-weight-normal: 400;
+    --font-weight-medium: 500;
+    --font-weight-semibold: 600;
+    --font-weight-bold: 700;
+
+    --leading-none: 1;
+    --leading-tight: 1.25;
+    --leading-normal: 1.5;
+    --leading-loose: 2;
+
+    --tracking-tight: -0.05em;
+    --tracking-normal: 0;
+    --tracking-wide: 0.05em;
+
+    --container-xs: 20rem;
+    --container-sm: 30rem;
+    --container-md: 40rem;
+    --container-lg: 50rem;
+
+    --radius: 0.25rem;
+    --radius-sm: 0.125rem;
+    --radius-lg: 0.5rem;
+
+    --shadow: 0 2px 4px 0 rgba(0, 0, 0, 0.10);
+    --shadow-md: 0 4px 8px 0 rgba(0, 0, 0, 0.12), 0 2px 4px 0 rgba(0, 0, 0, 0.08);
+    --shadow-lg: 0 15px 30px 0 rgba(0, 0, 0, 0.11), 0 5px 15px 0 rgba(0, 0, 0, 0.08);
+}
+
+/**
+ * Utilities that were renamed in newer Tailwind versions, but are used by the
+ * views (including views that have been published by the application).
+ */
+@utility flex-grow {
+    flex-grow: 1;
+}
 
 body {
     @apply bg-grey-lighter text-grey-darkest
@@ -84,7 +168,7 @@ nav.header {
 }
 
 nav a {
-    @apply .opacity-75 text-white no-underline flex items-center
+    @apply opacity-75 text-white no-underline flex items-center
 }
 
 nav a.active {
@@ -215,7 +299,7 @@ nav a:hover {
 }
 
 .select-group .caret {
-    @apply pointer-events-none absolute pin-y pin-r flex items-center px-2 text-grey-darker
+    @apply pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-grey-darker
 }
 
 .select-group .caret svg {
@@ -228,7 +312,8 @@ nav a:hover {
 
 .search-input {
     background: url('data:image/svg+xml;charset=utf8,<svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg" xmlns:bx="https://boxy-svg.com"><path d="M 11.732 12.439 C 9.047 14.525 5.109 12.921 4.645 9.553 C 4.181 6.183 7.538 3.575 10.689 4.858 C 13.399 5.962 14.306 9.349 12.512 11.66 L 15.466 14.603 L 14.682 15.388 L 11.738 12.439 Z M 9.027 12.263 C 11.577 12.263 13.172 9.5 11.897 7.291 C 11.304 6.267 10.21 5.634 9.027 5.634 C 6.476 5.634 4.88 8.397 6.157 10.606 C 6.749 11.63 7.842 12.263 9.027 12.263 Z" style="fill: rgb(96, 111, 123);"/></svg>');
-    @apply bg-grey-lighter rounded pl-10 py-2 pr-4 bg-no-repeat bg-contain transition border text-grey-darker font-thin w-full
+    transition: all .1s ease-in;
+    @apply bg-grey-lighter rounded pl-10 py-2 pr-4 bg-no-repeat bg-contain border text-grey-darker font-thin w-full
 }
 
 .search-input:focus {
