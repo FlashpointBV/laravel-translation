@@ -4,7 +4,7 @@
 
     <div class="panel w-1/2">
 
-        <div class="panel-header">
+        <div class="panel-header" v-pre>
 
             {{ __('translation::translation.add_translation') }}
 
@@ -26,7 +26,7 @@
                     
                     <div class="input-group">
 
-                        <button v-on:click="toggleAdvancedOptions" class="text-blue">{{ __('translation::translation.advanced_options') }}</button>
+                        <button v-on:click="toggleAdvancedOptions" class="text-blue"><span v-pre>{{ __('translation::translation.advanced_options') }}</span></button>
 
                     </div>
 
@@ -41,7 +41,7 @@
 
             </fieldset>
 
-            <div class="panel-footer flex flex-row-reverse">
+            <div class="panel-footer flex flex-row-reverse" v-pre>
 
                 <button class="button button-blue">
                     {{ __('translation::translation.save') }}

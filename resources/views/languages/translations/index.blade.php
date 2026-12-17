@@ -8,7 +8,7 @@
 
             <div class="panel-header">
 
-                {{ __('translation::translation.translations') }}
+                <span v-pre>{{ __('translation::translation.translations') }}</span>
 
                 <div class="flex flex-grow justify-end items-center">
 
@@ -20,7 +20,7 @@
 
                     @include('translation::forms.select', ['name' => 'group', 'items' => $groups, 'submit' => true, 'selected' => Request::get('group'), 'optional' => true])
                     
-                    <a href="{{ route('languages.translations.create', $language) }}" class="button">
+                    <a href="{{ route('languages.translations.create', $language) }}" class="button" v-pre>
                         {{ __('translation::translation.add') }}
                     </a>
                 
@@ -36,7 +36,7 @@
 
                     <table>
 
-                        <thead>
+                        <thead v-pre>
                             <tr>
                                 <th class="w-1/5 uppercase font-thin">{{ __('translation::translation.group_single') }}</th>
                                 <th class="w-1/5 uppercase font-thin">{{ __('translation::translation.key') }}</th>
@@ -54,9 +54,9 @@
 
                                         @if(!is_array($value[config('app.locale')]))
                                             <tr>
-                                                <td>{{ $group }}</td>
-                                                <td>{{ $key }}</td>
-                                                <td>{{ $value[config('app.locale')] }}</td>
+                                                <td v-pre>{{ $group }}</td>
+                                                <td v-pre>{{ $key }}</td>
+                                                <td v-pre>{{ $value[config('app.locale')] }}</td>
                                                 <td>
                                                     <translation-input 
                                                         initial-translation="{{ $value[$language] }}" 
