@@ -2,7 +2,7 @@
 
 @section('body')
 
-    <div class="panel w-1/2">
+    <div class="panel w-1/2" v-pre>
 
         <div class="panel-header">
 

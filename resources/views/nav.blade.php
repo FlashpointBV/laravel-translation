@@ -1,4 +1,4 @@
-<nav class="header">
+<nav class="header" v-pre>
 
     <h1 class="text-lg px-6">{{ config('app.name') }}</h1>
 

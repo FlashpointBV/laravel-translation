@@ -1,5 +1,5 @@
 <div class="input-group">
-    <label for="{{ $field }}">
+    <label for="{{ $field }}" v-pre>
         {{ $label }}
     </label>
     <input 
@@ -12,7 +12,7 @@
         {{ isset($required) ? 'required' : '' }}>
     @if($errors->has($field))
         @foreach($errors->get($field) as $error)
-            <p class="error-text">{!! $error !!}</p>
+            <p class="error-text" v-pre>{!! $error !!}</p>
         @endforeach
     @endif
 </div>
